@@ -1,13 +1,15 @@
-Firmware can be updated via Arduino/VS Code, but it may be more convenient to use [esptool.py](https://github.com/espressif/esptool) directly, or for non-developers to use the Espressif Flash Download Tool (Windows only).
+Firmware can be updated via Arduino/VS Code, but it may be more convenient to use [esptool.py](https://github.com/espressif/esptool) directly, or for non-developers to use the [Espressif Flash Download Tool](https://www.espressif.com/en/support/download/other-tools) (Windows only).
 
 First, download the .zip containing the binary files from the desired [release](https://github.com/danwahl/adanet-co2-monitor/releases) and unzip into a folder (e.g. adanet-co2-monitor-vX.Y.Z). Then:
 
 # Using esptool.py
 
+Run the following, substituting `{PORT}` for the one assigned to the Adanet (e.g. `/dev/ttyACM0`):
+
 ```sh
 $ pip install esptool
 $ cd adanet-co2-monitor-vX.Y.Z
-$ esptool.py --chip esp32s3 --port /dev/ttyACM0 --baud 921600 --before default_reset --after hard_reset \
+$ esptool.py --chip esp32s3 --port {PORT} --baud 921600 --before default_reset --after hard_reset \
   write_flash -z --flash_mode dio --flash_freq 80m --flash_size 4MB \
   0x0 adanet-co2-monitor.ino.bootloader.bin \
   0x8000 adanet-co2-monitor.ino.partitions.bin \
